@@ -1,0 +1,13 @@
+{
+  "version": "2026.12",
+  "generated_at": "2026-12-15T10:09:16.436Z",
+  "source": {
+    "countries": "ISO 3166-1 / world-countries 5.x",
+    "china_regions": "阿里云 DataV.GeoAtlas areas_v3（GB/T 2260 行政区划代码）",
+    "world_map": "Natural Earth 110m (world-atlas)"
+  },
+  "counts": {
+    "countries": 247,
+    "provinces": 34
+  }
+}
