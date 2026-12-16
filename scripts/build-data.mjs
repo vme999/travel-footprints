@@ -136,10 +136,10 @@ function continentOf(c) {
 
 async function buildCountries() {
   const { default: countries } = await import('world-countries')
-  // 港澳台归入中国省级行政区，避免与国家清单重复
-  const EXCLUDE = new Set(['HK', 'MO', 'TW'])
+  // 仅保留主权国家口径：193 个联合国会员国 + 2 个观察员国（梵蒂冈、巴勒斯坦）。
+  // 属地、海外领地、自治领、科索沃与南极洲等特殊区域不计入；港澳台归入中国省级行政区。
   const list = countries
-    .filter((c) => c.cca2 && /^[A-Z]{2}$/.test(c.cca2) && !EXCLUDE.has(c.cca2))
+    .filter((c) => c.cca2 && /^[A-Z]{2}$/.test(c.cca2) && (c.unMember || c.cca2 === 'VA' || c.cca2 === 'PS'))
     .map((c) => ({
       code: c.cca2,
       name_zh: c.translations?.zho?.common || c.name.common,
@@ -327,7 +327,6 @@ async function buildWorldGeo(countries, chinaFeatures) {
     const name = f.properties?.name ?? ''
     let code = byCcn3.get(String(f.id).padStart(3, '0')) || null
     if (!code && name === 'Taiwan') code = 'TW' // 台湾：由中国地图展示，世界地图按台湾省数据着色
-    if (!code && name === 'Kosovo') code = 'XK'
     if (!code) missing++
     return {
       type: 'Feature',
@@ -391,7 +390,7 @@ async function main() {
     version: '2026.12',
     generated_at: new Date().toISOString(),
     source: {
-      countries: 'ISO 3166-1 / world-countries 5.x',
+      countries: 'ISO 3166-1 / world-countries 5.x（193 个联合国会员国 + 2 个观察员国）',
       china_regions: '阿里云 DataV.GeoAtlas areas_v3（GB/T 2260 行政区划代码）',
       world_map: 'Natural Earth 110m (world-atlas)',
     },

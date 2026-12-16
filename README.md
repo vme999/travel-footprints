@@ -27,6 +27,6 @@ React 19 + TypeScript + Vite 8, plain CSS, d3-geo. Static build with relative ba
 
 ## Notes
 
-- 247 countries (ISO 3166-1) + 34 provinces; regenerate with `npm run data:build` (already committed).
+- 195 countries (193 UN members + 2 observers) + 34 provinces; regenerate with `npm run data:build` (already committed).
 - Map geometry: China map from DataV.GeoAtlas; world map from Natural Earth 110m — illustrative, not authoritative boundaries.
 - No PWA; first load needs network.
