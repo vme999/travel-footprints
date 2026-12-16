@@ -36,12 +36,11 @@ const CONTENT_W = CARD_W - PAD * 2
 const MAP_CARD_Y = 296
 const MAP_CARD_H = 776
 const MAP_CARD_PAD = 38
-const MAP_FRAME = { x: PAD + MAP_CARD_PAD, y: 432, w: CONTENT_W - MAP_CARD_PAD * 2, h: 556 }
+const MAP_FRAME = { x: PAD + MAP_CARD_PAD, y: 432, w: CONTENT_W - MAP_CARD_PAD * 2, h: 602 }
 const MAP_FRAME_RADIUS = 29
 const STATS_Y = 1104
 const STAT_H = 224
 const STAT_GAP = 28
-const FOOT_Y = 1372
 
 /* ---------- 设计变量：直接读取 :root，卡片不维护第二套色值 ---------- */
 
@@ -95,11 +94,9 @@ function styleText(t: Tokens): string {
     .c-stamp-num { font-family: ${t['--serif']}; font-size: 60px; font-weight: 700; text-anchor: middle; }
     .c-card-eyebrow { font-family: ${t['--mono']}; font-size: 22px; letter-spacing: 4.4px; }
     .c-card-title { font-family: ${t['--serif']}; font-size: 41px; font-weight: 700; }
-    .c-legend { font-family: ${t['--sans']}; font-size: 26px; }
     .c-stat-label { font-family: ${t['--sans']}; font-size: 29px; letter-spacing: 2.3px; }
     .c-stat-value { font-family: ${t['--serif']}; font-size: 78px; font-weight: 600; letter-spacing: -1.6px; }
     .c-stat-sub { font-family: ${t['--mono']}; font-size: 24px; }
-    .c-foot { font-family: ${t['--mono']}; font-size: 24px; text-anchor: middle; }
     .c-grid { fill: none; stroke: ${t['--ink']}; stroke-opacity: 0.09; stroke-width: 0.7; }
     .c-outline { fill: none; stroke: ${t['--ink']}; stroke-opacity: 0.22; stroke-width: 1; }
     .c-land { fill: ${t['--map-empty']}; stroke: ${t['--map-line']}; stroke-width: 0.55; }
@@ -209,18 +206,13 @@ function header(stats: FootprintStats, kind: ShareMapKind, t: Tokens): string {
 function mapCard(map: string, kind: ShareMapKind, t: Tokens): string {
   const { x, y, w, h } = MAP_FRAME
   const sea = kind === 'world' ? 'url(#ocean)' : t['--map-sea']
-  const legendY = y + h + 44
   return `
     <rect x="${PAD}" y="${MAP_CARD_Y}" width="${CONTENT_W}" height="${MAP_CARD_H}" rx="38" fill="${t['--cream']}" stroke="${t['--line']}" stroke-width="2"/>
     <text class="c-card-eyebrow" x="${x}" y="${MAP_CARD_Y + 60}" fill="${t['--stamp']}">ATLAS / 地图</text>
     <text class="c-card-title" x="${x}" y="${MAP_CARD_Y + 112}" fill="${t['--ink']}">足迹地图</text>
     <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${MAP_FRAME_RADIUS}" fill="${sea}"/>
     <g clip-path="url(#frameClip)">${map}</g>
-    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${MAP_FRAME_RADIUS}" fill="none" stroke="${t['--line']}" stroke-width="2"/>
-    <rect x="${x}" y="${legendY - 19}" width="24" height="24" rx="5" fill="${t['--pine']}" stroke="${t['--pine']}"/>
-    <text class="c-legend" x="${x + 34}" y="${legendY}" fill="${t['--muted']}">已到访</text>
-    <rect x="${x + 150}" y="${legendY - 19}" width="24" height="24" rx="5" fill="${t['--map-empty']}" stroke="${t['--line']}"/>
-    <text class="c-legend" x="${x + 184}" y="${legendY}" fill="${t['--muted']}">未到访</text>`
+    <rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${MAP_FRAME_RADIUS}" fill="none" stroke="${t['--line']}" stroke-width="2"/>`
 }
 
 interface StatItem {
@@ -305,7 +297,6 @@ function buildCardSvg(kind: ShareMapKind, stats: FootprintStats, data: MapData, 
   ${header(stats, kind, t)}
   ${mapCard(map, kind, t)}
   ${statRow(stats, kind, t)}
-  <text class="c-foot" x="${CARD_W / 2}" y="${FOOT_Y}" fill="${t['--muted']}">旅行足迹 · 足迹示意，不作边界依据</text>
 </svg>`
 }
 
